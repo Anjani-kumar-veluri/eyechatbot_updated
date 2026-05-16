@@ -75,10 +75,15 @@ archive/
 balanced/
 testingBalanced/
 testingBalanced(2)/
+data_small/
+final_100_images/
+final_all_images/
 eye/
 bert_medical_classifier_pytorch/bert_medical_classifier_pytorch/
 bert_medical_classifier_pytorch/bert_medical_classifier_tf/
 bert_medical_classifier_pytorch/results/
+bert_medical_classifier_pytorch/logs/
+database/
 
 
 
@@ -94,3 +99,4 @@ models2/
 
 
 .env
+

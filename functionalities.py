@@ -12,7 +12,7 @@ import torch
 import os
 
 
-HF_TOKEN = os.getenv("HF_TOKEN")
+
 if HF_TOKEN:
     from huggingface_hub import login
     login(HF_TOKEN)
@@ -21,8 +21,8 @@ else:
     print("HF TOKEN not found. If needed, set it using: export HF_TOKEN='your_token'")
 
 
-DB_FAISS_PATH = r"/home/bhcp0089/Desktop/AiMedicalChatbot_updated/database"
-MODEL_PATH = r"/home/bhcp0089/Desktop/AiMedicalChatbot_updated/bert_medical_classifier_pytorch/bert_medical_classifier_pytorch"
+DB_FAISS_PATH = r"E:\eye-chatbot\database"
+MODEL_PATH = r"E:\eye-chatbot\bert_medical_classifier_pytorch\bert_medical_classifier_pytorch"
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -96,13 +96,13 @@ embedding_model = get_embedding_model()
 
 
 llm = CTransformers(
-    model=r"models2/mistral-7b-instruct-v0.2.Q4_K_M.gguf",
+    model=r"E:\eye-chatbot\models2\mistral-7b-instruct-v0.2.Q4_K_M-001.gguf",
     model_type="mistral",
     config={
-        "max_new_tokens": 250,
-        "temperature": 0.3,
-        "threads": 4,
-        "context_length": 1024
+        "max_new_tokens": 60,
+        "temperature": 0.1,
+        "threads": 2,
+        "context_length": 512
     }
 )
 
@@ -434,11 +434,15 @@ def continue_opthal_viva(user_id, user_answer):
 
     chain = LLMChain(llm=llm, prompt=prompt)
 
+    print("Generating viva answer...")
+
     raw_result = chain.invoke({
         "topic": session["topic"],
         "question": session["last_question"],
         "answer": user_answer
     })["text"].strip()
+
+    print("Viva answer generated")
 
     formatted_result, next_q = format_viva_response(
         raw_result,

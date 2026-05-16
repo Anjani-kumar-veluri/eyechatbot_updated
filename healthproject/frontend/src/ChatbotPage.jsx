@@ -136,7 +136,7 @@ const Chatbot = () => {
         ]);
       } else {
         setError(
-          "⚠️ Please upload a proper skin image (try another if possible)."
+          "⚠️ Please upload a proper eye image (try another if possible)."
         );
       }
     } catch (err) {

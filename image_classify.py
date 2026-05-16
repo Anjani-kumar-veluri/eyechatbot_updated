@@ -4,10 +4,8 @@ import torchvision.transforms as transforms
 from PIL import Image
 
 # ✅ Define class labels (Modify as needed)
-class_names = ['Acne', 'ChickenPox', 'DarkSpots', 'Eczema', 'Healthy', 
-               'Moles', 'Monkeypox', 'NailFungus', 'Psoriasis', 'Puffy Eyes', 'Rash', 
-               'RingWorm', 'Scabies', 'Scars', 'SkinCancer', 'SunDamage', 'Vitiligo', 
-               'Warts', 'Wrinkles']
+class_names = ['A', 'C', 'D', 'G', 'H', 
+               'M', 'N']
 
 # ✅ Check if GPU is available
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -69,8 +67,8 @@ def predict_with_threshold(model, image_path, transform, class_names, threshold=
         }
 
 # ✅ Run Prediction
-model_path = r"D:\\projects\\chat\\models\\woww.pth"  # 🔹 Change to your trained model path
-image_path = r"D:\\projects\\chat\\acne.jpeg"  # 🔹 Change to your test image path
+model_path = r"E:\eye-chatbot\models\woww.pth"  # 🔹 Change to your trained model path
+image_path = r"E:\eye-chatbot\myipia-test.png"  # 🔹 Change to your test image path
 
 # Load model and make prediction
 model = load_model(model_path)
